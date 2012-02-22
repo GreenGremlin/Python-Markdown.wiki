@@ -5,7 +5,6 @@ __If you write an extension, please add it to this list.__
 * [mdx_math](https://gist.github.com/1886026)
 * [Markdown-LaTeX](https://github.com/justinvh/Markdown-LaTeX) Adds inline LaTeX support without the need for external images.
 * [markdown2latex](https://github.com/senft/Scribber/blob/master/mdx_latex.py)
-* [wtables](http://brian-jaress.livejournal.com/5978.html)
 * [Video](http://tylerlesmann.com/2009/apr/02/python-markdown-extension-video/)
 * [markdown-typografix](http://code.google.com/p/markdown-typografix/)
 * [markdown-downheader](http://code.google.com/p/markdown-downheader/)
