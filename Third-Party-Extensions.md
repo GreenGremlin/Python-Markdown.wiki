@@ -2,9 +2,6 @@ These extensions have been developed by various people who have made them availa
 
 __If you write an extension, please add it to this list.__
 
-* [SimpleTables](http://freewisdom.org/projects/python-markdown/SimpleTables)
-* [Table of Contents](http://freewisdom.org/projects/python-markdown/mdx_toc)
-* [ImageLinks2](http://freewisdom.org/projects/python-markdown/mdx_imagelinks2)
 * [mdx_math](https://gist.github.com/1886026)
 * [Markdown-LaTeX](https://github.com/justinvh/Markdown-LaTeX) Adds inline LaTeX support without the need for external images.
 * [markdown2latex](http://www.rufuspollock.org/2008/06/23/markdown2latex-mkdn2latex-12/)
