@@ -13,7 +13,11 @@ __If you write an extension, please add it to this list.__
 * [markdown.subscript](http://github.com/sgraber/markdown.subscript)
 * [asciimathml](http://github.com/favalex/python-asciimathml)
 * [python-markdown-qrcode](https://github.com/airtonix/python-markdown-qrcode)
-* [AddSections](http://git.constantvzw.org/?p=aa.wiki.git;a=blob;f=aawiki/mdx/mdx_addsections.py;hb=HEAD) Wraps Document in `<section>` tags based on a hierarchy of header tags.
 * [python-markdown-mathjax](https://github.com/mayoff/python-markdown-mathjax)
 * [xhtml_wrap](https://bitbucket.org/paulprovost/xhtml_wrap)
 * [sections](https://github.com/jessedhillon/mdx_sections) Embeds document in a hierarchy of `div` tags derived from the levels of headings.
+* [outline](https://github.com/aleray/mdx_cite) ([PyPI](http://pypi.python.org/pypi/mdx_outline))Wrap Document in `<section>` tags based on a hierarchy of header tags.
+* [cite](https://github.com/aleray/mdx_cite) ([PyPI](http://pypi.python.org/pypi/mdx_cite)) Adds support for the `<cite>` tag.
+* [del_ins](https://github.com/aleray/mdx_del_ins) ([PyPI](http://pypi.python.org/pypi/mdx_del_ins)) Add support for `<del>` and `<ins>` tags.
+* [semanticdata](https://github.com/aleray/mdx_semanticdata) ([PyPI](http://pypi.python.org/pypi/mdx_semanticdata)) Add support for semantic data (RDFa).
+* [semanticwikilinks](https://github.com/aleray/mdx_semanticwikilinks) ([PyPI](http://pypi.python.org/pypi/mdx_semanticwikilinks)) Add support for semantic (wiki)links (RDFa).
