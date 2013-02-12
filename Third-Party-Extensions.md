@@ -28,6 +28,7 @@ __If you write an extension, please add it to this list.__
 * [outline](https://github.com/aleray/mdx_outline) ([PyPI](http://pypi.python.org/pypi/mdx_outline)) Wrap Document in `<section>` tags based on a hierarchy of header tags.
 * [xhtml_wrap](https://bitbucket.org/paulprovost/xhtml_wrap)
 * [markdown-typografix](http://code.google.com/p/markdown-typografix/)
+* [RSS](https://gist.github.com/waylan/4773365) (previous shipped with Python-Markdown before version 3.0)
 
 ---
 
