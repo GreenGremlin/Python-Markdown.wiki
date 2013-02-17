@@ -20,6 +20,7 @@ __If you write an extension, please add it to this list.__
 
 ## URL conversion
 * [markdown-urlize](http://github.com/r0wb0t/markdown-urlize) Liberal url-to-link conversion
+* [Mdx Linkify](https://github.com/daGrevis/mdx_linkify) Converts links to HTML anchors using Bleach instead of regexes,
 * [Video](http://tylerlesmann.com/2009/apr/02/python-markdown-extension-video/)
 
 ## Generic / Structure
