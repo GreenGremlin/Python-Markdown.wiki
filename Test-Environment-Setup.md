@@ -24,7 +24,7 @@ The following commands will need to be repeated for each version of Python not a
     $ make
     $ sudo make install
 
-Of course, these need to be on the path to be useful so create some links:
+Of course, these need to be on the path to be useful. So create some links:
 
     $ sudo ln -s /opt/pythonX.X/bin/pythonX.X /usr/bin/pythonX.X
 
@@ -38,9 +38,9 @@ Now, typing `pythonX.X` on the command line will run Python version X.X:
 Installing the Testing Tools
 ---------------------------
 
-Once all the Python versions are installed, the tools used to run the tests need to be installed. However, they will only need to be installed for the system's default Python version as virtual environments will be created by tox to run the tests in. 
+Once all of the Python versions are installed, the tools used to run the tests need to be installed. However, they will only need to be installed for the system's default Python version as virtual environments will be created by tox to run the tests in. 
 
-If they're not already installed, download and install virtualenv's dependencies:
+If they're not already installed, download and install [virtualenv]'s dependencies:
 
     $ wget http://python-distribute.org/distribute_setup.py
     $ sudo python distribute_setup.py
@@ -62,7 +62,7 @@ Then configure virtualenvwrapper as instructed in the [docs]. At a minimum, add 
     export WORKON_HOME=$HOME/.virtualenvs
     source /usr/local/bin/virtualenvwrapper.sh
 
-After saving and sourcing that file (eg: `source .profile`), then create an environment:
+After saving and sourcing that file (eg: `source .profile`), create an environment:
 
     $ mkvirtualenv md
     (md)$ pip install nose
@@ -78,17 +78,17 @@ Now that everything is set up, the tests can be run. First a copy of the source 
 
     $ git clone git@github.com:<username>/Python-Markdown.git md
 
-Be sure to replace "`<username>`" above with our own username. You  are cloning from your own fork right? How else will you create pull requests to get your changes committed upstream?
+Be sure to replace "`<username>`" above with our own Github username. You  are cloning from your own fork right? How else will you create pull requests to get your changes committed upstream?
 
 If the development virtual environment created earlier isn't active, activate it and run the tests in the default Python version:
 
     $ cd md
     $ workon md
     (md)$ ./run-tests.py
-
-Now that the development environment is working, deactivate it, and run tox:
-
     (md)$ deactivate
+
+You could try the same thing with the "md3" development environment. But running the above commands for each and every supported python version can become tedious. Instead, by running one command, tox, every supported version will have environments created and tests run automatically. Therefore, from the directory which contains the `tox.ini` file (the repository root), do:
+
     $ tox
 
 The first time it runs, tox will take a bit longer as it needs to create each virtual environment. However, in the future, the test environments will already exist, so the tests will run more quickly.
@@ -96,6 +96,7 @@ The first time it runs, tox will take a bit longer as it needs to create each vi
 [download]: http://python.org/download/releases/
 [nose]: https://nose.readthedocs.org/en/latest/
 [tox]: http://testrun.org/tox/latest/
+[virtualenv]: http://www.virtualenv.org/en/latest/
 [virtualenvwrapper]: http://virtualenvwrapper.readthedocs.org/en/latest/
 [docs]: http://virtualenvwrapper.readthedocs.org/en/latest/install.html#shell-startup-file
 [Github]: https://github.com/waylan/Python-Markdown
