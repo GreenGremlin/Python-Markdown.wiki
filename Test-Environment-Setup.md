@@ -28,16 +28,10 @@ Of course, these need to be on the path to be useful so create some links:
 
     $ sudo ln -s /opt/pythonX.X/bin/pythonX.X /usr/bin/pythonX.X
 
-While Python-Markdown no longer uses the 2to3 conversion tool, it may be helpful anyway:
-
-    $ sudo ln -s /opt/python3.3/bin/2to3 /usr/bin/2to3
-
-It is recommended that 2to3 only be linked once for the most recent version. It's not likely needed for every version of Python.
-
 Installing the Testing Tools
 ---------------------------
 
-Once all the Python versions are installed, the tools used to run the tests need to be installed. However, then will only need to be installed for the system's default Python version as virtual environments will be created by tox to run the tests in. 
+Once all the Python versions are installed, the tools used to run the tests need to be installed. However, they will only need to be installed for the system's default Python version as virtual environments will be created by tox to run the tests in. 
 
 If they're not already installed, download and install virtualenv's dependencies:
 
