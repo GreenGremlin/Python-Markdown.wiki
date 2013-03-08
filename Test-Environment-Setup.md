@@ -52,6 +52,10 @@ Now, use pip to install virtualenv and tox:
     $ sudo pip install virtualenv
     $ sudo pip install tox
 
+Some of the tests compare Python-Markdown's output against other implementations (Perl and PHP). However, for the tests to work, insignificant white space in the HTML needs to be normalized. The testing framework using [µTidylib] to do that. While µTidylib will get installed into the individual testing environments, the underlying C library needs to be installed on the system.
+
+    $ sudo apt-get install libtidy-0.99-0
+
 As tox will install nose in the test virtual environments it creates, nose does not need to be installed globally. However, during development, it may be helpful to quickly run tests in only one environment as one iterates through small changes. Therefore, it is suggested that a development environment be created that includes an installation of nose. To more easily work with the environment, [virtualenvwrapper] can be helpful.
 
     $ sudo pip install virtualenvwrapper
@@ -66,6 +70,7 @@ After saving and sourcing that file (eg: `source .profile`), create an environme
 
     $ mkvirtualenv md
     (md)$ pip install nose
+    (md)$ pip install http://prdownload.berlios.de/utidylib/uTidylib-0.2.zip
 
 While tox will create environments for all supported Python versions, it may be helpful to have a second development environment for debugging in Python 3 (if your default is Python 2). Just tell virutalenv which Python to use. For example:
 
@@ -97,6 +102,7 @@ The first time it runs, tox will take a bit longer as it needs to create each vi
 [nose]: https://nose.readthedocs.org/en/latest/
 [tox]: http://testrun.org/tox/latest/
 [virtualenv]: http://www.virtualenv.org/en/latest/
+[µTidylib]: http://utidylib.berlios.de/
 [virtualenvwrapper]: http://virtualenvwrapper.readthedocs.org/en/latest/
 [docs]: http://virtualenvwrapper.readthedocs.org/en/latest/install.html#shell-startup-file
 [Github]: https://github.com/waylan/Python-Markdown
