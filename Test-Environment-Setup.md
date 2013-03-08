@@ -67,6 +67,10 @@ After saving and sourcing that file (eg: `source .profile`), then create an envi
     $ mkvirtualenv md
     (md)$ pip install nose
 
+While tox will create environments for all supported Python versions, it may be helpful to have a second development environment for debugging in Python 3 (if your default is Python 2). Just tell virutalenv which Python to use. For example:
+
+    $ mkvirtualenv -p python3.3 md3
+
 Run the Tests
 -------------
 
