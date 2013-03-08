@@ -28,6 +28,13 @@ Of course, these need to be on the path to be useful so create some links:
 
     $ sudo ln -s /opt/pythonX.X/bin/pythonX.X /usr/bin/pythonX.X
 
+Now, typing `pythonX.X` on the command line will run Python version X.X:
+
+    $ python2.6 --version
+    Python 2.6.8
+    $ python3.2 --version
+    Python 3.2.3
+
 Installing the Testing Tools
 ---------------------------
 
