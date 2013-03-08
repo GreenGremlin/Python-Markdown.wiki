@@ -37,8 +37,60 @@ It is recommended that 2to3 only be linked once for the most recent version. It'
 Installing the Testing Tools
 ---------------------------
 
-_Coming soon..._
+Once all the Python versions are installed, the tools used to run the tests need to be installed. However, then will only need to be installed for the system's default Python version as virtual environments will be created by tox to run the tests in. 
+
+If they're not already installed, download and install virtualenv's dependencies:
+
+    $ wget http://python-distribute.org/distribute_setup.py
+    $ sudo python distribute_setup.py
+    $ wget https://raw.github.com/pypa/pip/master/contrib/get-pip.py
+    $ sudo python get-pip.py
+
+Now, use pip to install virtualenv and tox:
+
+    $ sudo pip install virtualenv
+    $ sudo pip install tox
+
+As tox will install nose in the test virtual environments it creates, nose does not need to be installed globally. However, during development, it may be helpful to quickly run tests in only one environment as one iterates through small changes. Therefore, it is suggested that a development environment be created that includes an installation of nose. To more easily work with the environment, [virtualenvwrapper] can be helpful.
+
+    $ sudo pip install virtualenvwrapper
+
+Then configure virtualenvwrapper as instructed in the [docs]. At a minimum, add the following lines to `~/.profile` or `~/.bashrc`
+
+    export VIRTUALENV_DISTRIBUTE=true    
+    export WORKON_HOME=$HOME/.virtualenvs
+    source /usr/local/bin/virtualenvwrapper.sh
+
+After saving and sourcing that file (eg: `source .profile`), then create an environment:
+
+    $ mkvirtualenv md
+    (md)$ pip install nose
+
+Run the Tests
+-------------
+
+Now that everything is set up, the tests can be run. First a copy of the source needs to be cloned from [Github]:
+
+    $ git clone git@github.com:<username>/Python-Markdown.git md
+
+Be sure to replace "`<username>`" above with our own username. You  are cloning from your own fork right? How else will you create pull requests to get your changes committed upstream?
+
+If the development virtual environment created earlier isn't active, activate it and run the tests in the default Python version:
+
+    $ cd md
+    $ workon md
+    (md)$ ./run-tests.py
+
+Now that the development environment is working, deactivate it, and run tox:
+
+    (md)$ deactivate
+    $ tox
+
+The first time it runs, tox will take a bit longer as it needs to create each virtual environment. However, in the future, the test environments will already exist, so the tests will run more quickly.
 
 [download]: http://python.org/download/releases/
 [nose]: https://nose.readthedocs.org/en/latest/
 [tox]: http://testrun.org/tox/latest/
+[virtualenvwrapper]: http://virtualenvwrapper.readthedocs.org/en/latest/
+[docs]: http://virtualenvwrapper.readthedocs.org/en/latest/install.html#shell-startup-file
+[Github]: https://github.com/waylan/Python-Markdown
