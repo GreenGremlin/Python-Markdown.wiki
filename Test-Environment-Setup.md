@@ -70,7 +70,9 @@ After saving and sourcing that file (eg: `source .profile`), create an environme
 
     $ mkvirtualenv md
     (md)$ pip install nose
-    (md)$ pip install http://prdownload.berlios.de/utidylib/uTidylib-0.2.zip
+    (md)$ pip install git+https://github.com/waylan/pytidylib.git#egg=PyTidyLib
+
+Note that PyTidyLib is installed from Github rather than PyPI. Unfortunately, the latest release on PyPI is not Python 3 compatible. While the official repo (at <https://github.com/countergram/pytidylib>) has been updated, the tests have not. Therefore, the more fully tested fork at <https://github.com/waylan/pytidylib> is recommended.
 
 While tox will create environments for all supported Python versions, it may be helpful to have a second development environment for debugging in Python 3 (if your default is Python 2). Just tell virutalenv which Python to use. For example:
 
