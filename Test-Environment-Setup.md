@@ -52,7 +52,7 @@ Now, use pip to install virtualenv and tox:
     $ sudo pip install virtualenv
     $ sudo pip install tox
 
-Some of the tests compare Python-Markdown's output against other implementations (Perl and PHP). However, for the tests to work, insignificant white space in the HTML needs to be normalized. The testing framework using [µTidylib] to do that. While µTidylib will get installed into the individual testing environments, the underlying C library needs to be installed on the system.
+Some of the tests compare Python-Markdown's output against other implementations (Perl and PHP). However, for the tests to work, insignificant white space in the HTML needs to be normalized. The testing framework using [PyTidyLib] to do that. While PyTidyLib will get installed into the individual testing environments, the underlying C library needs to be installed on the system.
 
     $ sudo apt-get install libtidy-0.99-0
 
@@ -102,7 +102,7 @@ The first time it runs, tox will take a bit longer as it needs to create each vi
 [nose]: https://nose.readthedocs.org/en/latest/
 [tox]: http://testrun.org/tox/latest/
 [virtualenv]: http://www.virtualenv.org/en/latest/
-[µTidylib]: http://utidylib.berlios.de/
+[PyTidyLib]: http://countergram.com/open-source/pytidylib
 [virtualenvwrapper]: http://virtualenvwrapper.readthedocs.org/en/latest/
 [docs]: http://virtualenvwrapper.readthedocs.org/en/latest/install.html#shell-startup-file
 [Github]: https://github.com/waylan/Python-Markdown
