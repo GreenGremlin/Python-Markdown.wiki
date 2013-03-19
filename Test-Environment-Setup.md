@@ -52,7 +52,7 @@ Now, use pip to install virtualenv and tox:
     $ sudo pip install virtualenv
     $ sudo pip install tox
 
-Some of the tests compare Python-Markdown's output against other implementations (Perl and PHP). However, for the tests to work, insignificant white space in the HTML needs to be normalized. The testing framework using [PyTidyLib] to do that. While PyTidyLib will get installed into the individual testing environments, the underlying C library needs to be installed on the system.
+Some of the tests compare Python-Markdown's output against other implementations (Perl and PHP). However, for the tests to work, insignificant white space in the HTML needs to be normalized. The testing framework uses [PyTidyLib] to do that. While PyTidyLib will get installed into the individual testing environments, the underlying C library needs to be installed on the system. Some possible names for the library include: 'libtidy', 'libtidy-0.99-0', 'cygtidy-0-99-0', 'tidylib', 'libtidy.dylib', and 'tidy'. Search your system's package manager for the appropriate library and install it. And be sure you're installing the C library, not the command line program. For example, in Ubuntu do:
 
     $ sudo apt-get install libtidy-0.99-0
 
