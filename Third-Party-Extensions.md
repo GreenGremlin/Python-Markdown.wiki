@@ -10,6 +10,7 @@ __If you write an extension, please add it to this list.__
 * [python-markdown-mathjax](https://github.com/mayoff/python-markdown-mathjax) Saves LaTeX code between `$` symbols from being escaped so that MathJax can handle it.
 
 ## Additional Tags
+* [Icons](https://github.com/MadLittleMods/markdown-icons) Easily display icon fonts in markdown: &icon-html5;
 * [Superscript](http://github.com/sgraber/markdown.superscript) superscripts text between `^` symbols
 * [Subscript](http://github.com/sgraber/markdown.subscript) subscripts text between `~` symbols
 * [cite](https://github.com/aleray/mdx_cite) ([PyPI](http://pypi.python.org/pypi/mdx_cite)) Adds support for the `<cite>` tag.
