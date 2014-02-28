@@ -22,8 +22,8 @@ __If you write an extension, please add it to this list.__
 * [Grid Tables](https://github.com/smartboyathome/Markdown-GridTables/) Adds grid table support (as seen in reStructuredText) to Markdown.
 * [mkdcomments](https://github.com/ryneeverett/python-markdown-comments) Removes triple-dashed html comments (`<!---comment-->`) in preprocessing.
 * [checklist](https://github.com/FND/markdown-checklist) Adds GitHub-style task lists with checkboxes
-* [MarkdownBlankLine](https://github.com/ribalba/markdown.blankline) A markdown extension that enables you to add blank lines
-* [MarkdownHighlight](https://github.com/ribalba/markdown.highlight) Use "???something???" to create `<mark>something</mark>`
+* [MarkdownBlankLine](https://github.com/ribalba/markdown.blankline) ([PyPI](https://pypi.python.org/pypi/MarkdownBlankLine/)) A markdown extension that enables you to add blank lines
+* [MarkdownHighlight](https://github.com/ribalba/markdown.highlight) ([PyPI](https://pypi.python.org/pypi/MarkdownHighlight/)) Use "???something???" to create `<mark>something</mark>`
 
 
 ## URL conversion
