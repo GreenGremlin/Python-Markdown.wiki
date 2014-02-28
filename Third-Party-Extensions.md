@@ -23,7 +23,7 @@ __If you write an extension, please add it to this list.__
 * [mkdcomments](https://github.com/ryneeverett/python-markdown-comments) Removes triple-dashed html comments (`<!---comment-->`) in preprocessing.
 * [checklist](https://github.com/FND/markdown-checklist) Adds GitHub-style task lists with checkboxes
 * [MarkdownBlankLine](https://github.com/ribalba/markdown.blankline) A markdown extension that enables you to add blank lines
-* [MarkdownHighlight](https://github.com/ribalba/markdown.highlight) Use "???something???" to create a <mark>something</mark>
+* [MarkdownHighlight](https://github.com/ribalba/markdown.highlight) Use "???something???" to create `<mark>something</mark>`
 
 
 ## URL conversion
