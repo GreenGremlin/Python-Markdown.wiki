@@ -32,6 +32,7 @@ __If you write an extension, please add it to this list.__
 * [Video](http://tylerlesmann.com/2009/apr/02/python-markdown-extension-video/)
 
 ## Generic / Structure
+* [custom-span-class](https://github.com/exaroth/mdx_custom_span_class) - easily wrap text with span having predefined class.  
 * [smartypants](https://bitbucket.org/jeunice/mdx_smartypants)
 * [markdown-downheader](http://code.google.com/p/markdown-downheader/)
 * [outline](https://github.com/aleray/mdx_outline) ([PyPI](http://pypi.python.org/pypi/mdx_outline)) Wrap Document in `<section>` tags based on a hierarchy of header tags.
