@@ -41,7 +41,7 @@ __If you write an extension, please add it to this list.__
 * [RSS](https://gist.github.com/waylan/4773365) (previous shipped with Python-Markdown before version 3.0)
 * [lead-trail](https://github.com/hdra/mdx-lead-trail) Add identifying class name to the first and last element of the document.
 * [newtab](https://github.com/Undeterminant/markdown-newtab) Adds target="_blank" to links
-
+* [python-markdown-yaml-meta-data](http://github.com/teoric/python-markdown-yaml-meta-data) Use YAML meta data, like pandoc
 ---
 
 * [sections](https://github.com/jessedhillon/mdx_sections) Embeds document in a hierarchy of `div` tags derived from the levels of headings. (Superseeded by `outline`)
