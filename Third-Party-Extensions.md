@@ -30,7 +30,7 @@ __If you write an extension, please add it to this list.__
 * [markdown-urlize](http://github.com/r0wb0t/markdown-urlize) Liberal url-to-link conversion
 * [Mdx Linkify](https://github.com/daGrevis/mdx_linkify) Converts links to HTML anchors using Bleach instead of regexes,
 * [Video](http://tylerlesmann.com/2009/apr/02/python-markdown-extension-video/)
-* [markdown-urlify](https://github.com/ayguney/markdown-urlify) Extension that modifies the HTML output such that URLs in the text becomes clickable links
+* [markdown-urlify](https://github.com/selcuk/markdown-urlify) Extension that turns URLs in the text to clickable links
 
 ## Generic / Structure
 * [custom-span-class](https://github.com/exaroth/mdx_custom_span_class) - easily wrap text with `<span>` containing custom class.  
