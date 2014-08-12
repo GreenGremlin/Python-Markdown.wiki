@@ -11,8 +11,8 @@ __If you write an extension, please add it to this list.__
 
 ## Additional Tags
 * [Icons](https://github.com/MadLittleMods/markdown-icons) Easily display icon fonts in markdown: `&icon-html5;`
-* [Superscript](http://github.com/sgraber/markdown.superscript) superscripts text between `^` symbols
-* [Subscript](http://github.com/sgraber/markdown.subscript) subscripts text between `~` symbols
+* [Superscript](https://github.com/jambonrose/markdown_superscript_extension) ([PyPI](https://pypi.python.org/pypi/MarkdownSuperscript)) Superscripts text between `^` symbols
+* [Subscript](https://github.com/jambonrose/markdown_subscript_extension) ([PyPI](https://pypi.python.org/pypi/MarkdownSubscript)) Subscripts text between `~` symbols
 * [cite](https://github.com/aleray/mdx_cite) ([PyPI](http://pypi.python.org/pypi/mdx_cite)) Adds support for the `<cite>` tag.
 * [del_ins](https://github.com/aleray/mdx_del_ins) ([PyPI](http://pypi.python.org/pypi/mdx_del_ins)) Add support for `<del>` and `<ins>` tags.
 * [PyEmbed](http://pyembed.github.io/usage/markdown/) ([PyPI](http://pypi.python.org/pypi/pyembed-markdown)) Simple content embedding using oEmbed.
