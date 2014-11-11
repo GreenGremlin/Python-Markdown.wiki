@@ -22,9 +22,10 @@ Now, typing `pythonX.X` on the command line will run Python version X.X:
     $ python3.2 --version
     Python 3.2.6
 
-Yes, it is that easy. Skip down to the "Installing the Testing Tools" section.
+Yes, it is that easy. Skip down to the "[Installing the Testing Tools][tt]" section.
 
 [Deadsnakes PPA]: https://launchpad.net/~fkrull/+archive/ubuntu/deadsnakes
+[tt]: #installing-the-testing-tools
 
 ### The Hard Way
 If you don't want to or can't install from a PPA, then the simplest approach is to install from source into `/opt`. Apparently, `/opt` is where one would install *optional* packages. Additionally, by installing from source with the changed location, each Python version would be completely contained within a directory within `/opt`. If one ever wants to remove a version, all one needs to do is delete that directory and any associated links.
