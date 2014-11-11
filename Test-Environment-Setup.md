@@ -5,7 +5,29 @@ __These instructions assume a typical Ubuntu Linux system.__
 Installing Multiple Python Versions
 -----------------------------------
 
-The simplest approach is to install from source into `/opt`. Apparently, `/opt` is where one would install *optional* packages. Additionally, by installing from source with the changed location, each Python version would be completely contained within a directory within `/opt`. If one ever wants to remove a version, all one needs to do is delete that directory and any associated links.
+### The Simple Way
+
+The simplest way to install multiple Python version is from the the [Deadsnakes PPA]. From the command line run the following commands:
+
+    $ sudo add-apt-repository ppa:fkrull/deadsnakes
+    $ sudo apt-get update
+    $ sudo apt-get install python3.1 python3.2 python3.3
+
+Adjust that last line to only list the supported versions of Python which are not already installed on the system.
+
+Now, typing `pythonX.X` on the command line will run Python version X.X:
+
+    $ python3.1 --version
+    Python 3.1.5
+    $ python3.2 --version
+    Python 3.2.6
+
+Yes, it is that easy. Skip down to the "Installing the Testing Tools" section.
+
+[Deadsnakes PPA]: https://launchpad.net/~fkrull/+archive/ubuntu/deadsnakes
+
+### The Hard Way
+If you don't want to or can't install from a PPA, then the simplest approach is to install from source into `/opt`. Apparently, `/opt` is where one would install *optional* packages. Additionally, by installing from source with the changed location, each Python version would be completely contained within a directory within `/opt`. If one ever wants to remove a version, all one needs to do is delete that directory and any associated links.
 
 The first step is to ensure that all dependencies are installed for the currently installed Python version. Run the following once:
 
