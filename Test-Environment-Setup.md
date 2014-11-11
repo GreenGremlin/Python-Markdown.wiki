@@ -1,13 +1,13 @@
 Python-Markdown uses [nose] and [tox] for tests. Tox allows the nose tests to easily be run in all supported versions of Python. For that to work, all supported versions of Python need to be installed on the system. Then the testing tools need to be installed.
 
-__These instructions assume a typical Ubuntu Linux system.__
+__These instructions assume a typical Ubuntu Linux system (also known to work on Mint).__
 
 Installing Multiple Python Versions
 -----------------------------------
 
 ### The Simple Way
 
-The simplest way to install multiple Python version is from the the [Deadsnakes PPA]. From the command line run the following commands:
+The simplest way to install multiple Python versions is from the the [Deadsnakes PPA]. From the command line run the following commands:
 
     $ sudo add-apt-repository ppa:fkrull/deadsnakes
     $ sudo apt-get update
@@ -22,7 +22,7 @@ Now, typing `pythonX.X` on the command line will run Python version X.X:
     $ python3.2 --version
     Python 3.2.6
 
-Yes, it is that easy. Skip down to the "[Installing the Testing Tools][tt]" section.
+Yes, it is that easy. Skip down to the "[Installing the Testing Tools][tt]" section to continue.
 
 [Deadsnakes PPA]: https://launchpad.net/~fkrull/+archive/ubuntu/deadsnakes
 [tt]: #installing-the-testing-tools
