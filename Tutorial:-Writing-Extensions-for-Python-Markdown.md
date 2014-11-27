@@ -1,0 +1,456 @@
+## Introduction
+
+In addition to providing a number of built-in extensions, Python-Markdown provides an application programming interface (API) which allows anyone to write their own extensions to alter the existing behavior and/or add new behavior. As the [API Documentation] can be a little overwhelming when starting out, the following tutorial will step you through the process of getting a simple extension working, then adding more features to it. Various steps will be repeated in different ways to demonstrate various parts of the API. 
+
+[API Documentation]: https://pythonhosted.org/Markdown/extensions/api.html
+
+First, we need to establish the syntax we will be implementing. Rather than re-implement any existing Markdown syntax, lets create some different syntax that is not typical of Markdown. In fact, we'll implement  a subset of the inline syntax used by the [txt2tags] markup language. The syntax looks like this:
+
+[txt2tags]: http://mostlylinux.wordpress.com/textanddocument/txt2tagscheatsheet/#inlinebold
+
+* Two hyphens for strike: `--del--` => `<del>del</del>` => <del>del</del> 
+* Two underscores for underline: `__ins__` => `<ins>ins</ins>` => <ins>ins</ins>
+* Two asterisks for bold: `**strong**` => `<strong>strong</strong>` => <strong>strong</strong>.
+* Two slashes for italic: `//emphasis//` => `<em>emphasis</em>` => <em>emphasis</em>.
+
+## Boilerplate Code
+
+The first step is to create the boilerplate code that will be required by any Python-Markdown Extension.
+
+```python
+from markdown.extensions import Extension
+
+class MyExtension(Extension):
+   def extendMarkdown(self, md, md_globals):
+       # Insert code here to change markdown's behavior.
+       pass
+```
+
+Save the above code as `myextension.py`. Now, obviously, that code doesn't really do anything useful, but now that we have it in place, we can actually start implementing our new syntax.
+
+## Using Generic Patterns
+
+To start, let's implement the one part of that syntax that doesn't overlap with Markdown's standard syntax; the `--del--` syntax, which will wrap the text in `<del>` tags.
+
+The first step is to write a regular expression to match the del syntax.
+
+```python
+DEL_RE = r'(--)(.*?)--'
+```
+
+Note that the first set of hyphens (`(--)`) are grouped in parentheses. This is because we will be using a generic pattern class provided by Python-Markdown. Specifically, the `SimpleTextPattern` which expects the text content to be found in `group(3)` of the regular expression. As the entire text (including markup) will be in `group(1)`, we add the extra group to force the content we want into`group(3)`.
+
+Also note that the content is matched using a non-greedy match `(.*?)`. Otherwise, everything between the first occurrence and the last would all be placed inside one `<del>` tag, which we do not want.
+
+So, let's incorporate our regular expression into Markdown:
+
+```python
+from markdown.extensions import Extension
+from markdown.inlinepatterns import SimpleTagPattern
+
+DEL_RE = r'(--)(.*?)--'
+    
+class MyExtension(Extension):
+    def extendMarkdown(self, md, md_globals):
+        # Create the del pattern
+        del_tag = SimpleTagPattern(DEL_RE, 'del')
+        # Insert del pattern into markdown parser
+        md.inlinepatterns.add('del', del_tag, '>not_strong')
+```
+
+If you noticed, we added two lines. The first line creates an instance of a `markdown.inlinepatterns.SimpleTagPattern`. This generic pattern class takes two arguments; the regular expression to match against (in this case `DEL_RE`), and the name of the tag to insert the text of `group(3)` into (`'del'`).
+
+The second line adds our new pattern to the Markdown parser. In the event that it is not obvious, the `extendMarkdown` method of any `markdown.Extension` class is passed two arguments; "md" and "md_globals". "md" is the instance of the `Markdown` class we want to modify. In this case, we are inserting a new inline pattern named `'del'`, using our pattern instance `del_tag` after the pattern named "not_strong" (thus the `'>not_strong'`).
+
+Now let's test our new extension. Open a python interpreter in the same directory as you saved your file (`myextension.py`) and try the following:
+
+```python
+>>> import markdown
+>>> from myextension import MyExtension
+>>> markdown.markdown('foo --deleted-- bar', extensions=[MyExtension()])
+'<p>foo <del>deleted</del> bar</p>'
+```
+
+Notice that we imported the `MyExtension` class from the `'myextension'`module. We then passed an instance of that class to the `extensions` keyword of `markdown.markdown`.  We can also see the HTML returned, which would display in the browser as:
+
+> <p>foo <del>deleted</del> bar</p>
+
+Let's add our syntax for `__ins__`, which will use the `<ins>` tag.
+
+```python
+DEL_RE = r'(--)(.*?)--'
+INS_RE = r'(__)(.*?)__'
+    
+class MyExtension(Extension):
+    def extendMarkdown(self, md, md_globals):
+        del_tag = SimpleTagPattern(DEL_RE, 'del')
+        md.inlinepatterns.add('del', del_tag, '>not_strong')
+        ins_tag = SimpleTagPattern(INS_RE, 'ins')
+        md.inlinepatterns.add('ins', ins_tag, '>del')
+```
+
+That should be self explanatory. We simply created a new pattern which matches our `'ins'` syntax and added it after the `'del'` pattern. 
+
+We could be done with the `'ins'` syntax, except that we now have two possible results defined for text surrounded by double underscores. Recall that Markdown's existing bold syntax (`__bold__`) is still defined in the parser. However, as our new insert syntax was inserted in the `inlinepatterns` before the bold pattern, the insert pattern runs first and consumes the double underscore markup before the bold pattern ever has a chance to find it. Even so, the existing bold pattern is still being run against the text and slowing down the parser unnecessarily. Therefore, it is always good practice to remove any parts that are no longer needed.
+
+However, as we will be defining our own new bold syntax, we can actually override or replace the old pattern with our new one. The same applies to our emphasis pattern.
+
+First, we need to define our new regular expressions. We can use the same expressions from last time with a few modifications.
+
+```python
+STRONG_RE = r'(\*\*)(.*?)\*\*'
+EMPH_RE = r'(\/\/)(.*?)\/\/'
+```
+
+Now we need to insert these into the markdown parser. However, unlike with insert and delete, we need to override the existing inline patterns. Markdown's strong and emphasis syntax is currently implemented with five inline patterns; `'strong'`, `'emphasis'`, `'emphasis2'`, `'strong_em'`, and `'em_strong'`.
+
+Let's override `'strong'` first.
+
+```python
+class MyExtension(Extension):
+    def extendMarkdown(self, md, md_globals):
+        ...
+        # Create new strong pattern
+        strong_tag = SimpleTagPattern(STRONG_RE, 'strong')
+        # Override existing strong pattern
+        md.inlinepatterns['strong'] = strong_tag
+```
+
+Notice that rather than "add"ing a new pattern before or after an existing pattern, we simple reassigned the value of a pattern named `'strong'`. This is because the old pattern named '`strong'` already existed and we don't need to change its location in the parser. So we simply assign a new pattern instance to it.
+
+We can do the same for `'emphasis'`:
+
+```python
+class MyExtension(Extension):
+    def extendMarkdown(self, md, md_globals):
+        ...
+        emph_tag = SimpleTagPattern(EMPH_RE, 'emphasis')
+        md.inlinepatterns['emphasis'] = emph_tag
+```
+
+Now we have three old patterns left, `'emphasis2'`, `'strong_em'` and `'em_strong'`. The `'Emphasis2'` pattern was just a special case so that `under_scored_words` were not mistaken for emphasis, but as our new syntax requires double underscores, it's not needed any more. Therefore, we can delete it. The same applies for `'strong_em'` and `'em_strong'`. With the Markdown syntax, due to both strong and emphasis using the same characters, special cases were needed to match the two nested together (i.e.: `***like this***` or `***like*this**`). Again this isn't needed for our new syntax. We can delete the three in the same way we would delete dict items:
+
+```python
+class MyExtension(markdown.Extension):
+    def extendMarkdown(self, md, md_globals):
+        ...
+        del md.inlinepatterns['strong_em']
+        del md.inlinepatterns['em_strong']
+        del md.inlinepatterns['emphasis2']
+```
+
+That implements all of our new syntax. For completeness, the entire extension should look like this:
+
+```python
+from markdown.extensions import Extension
+from markdown.inlinepatterns import SimpleTagPattern
+
+DEL_RE = r'(--)(.*?)--'
+INS_RE = r'(__)(.*?)__'
+STRONG_RE = r'(\*\*)(.*?)\*\*'
+EMPH_RE = r'(\/\/)(.*?)\/\/'
+
+class MyExtension(Extension):
+    def extendMarkdown(self, md, md_globals):
+        del_tag = SimpleTagPattern(DEL_RE, 'del')
+        md.inlinepatterns.add('del', del_tag, '>not_strong')
+        ins_tag = SimpleTagPattern(INS_RE, 'ins')
+        md.inlinepatterns.add('ins', ins_tag, '>del')
+        strong_tag = SimpleTagPattern(STRONG_RE, 'strong')
+        md.inlinepatterns['strong'] = strong_tag
+        emph_tag = SimpleTagPattern(EMPH_RE, 'emphasis')
+        md.inlinepatterns['emphasis'] = emph_tag
+        del md.inlinepatterns['strong_em']
+        del md.inlinepatterns['em_strong']
+        del md.inlinepatterns['emphasis2']
+
+def makeExtension(configs=None):
+    return MyExtension(configs=configs)
+```
+ 
+## Creating your own Pattern Class
+
+However, you may notice that there is a lot of repetition in that code. In fact, all four of our new regular expressions could easily be condensed into one regular expression. And having only one pattern to run would be more performant that four.
+
+Let's refactor our four regular expressions into one:
+
+```python
+MULTI_RE = r'([*/_-]{2})(.*?)/2'
+```
+
+As no generic pattern class exists that will be able to use that regular expression, we will need to define our own. All pattern classes should inherit from the `markdown.inlinpatterns.Pattern` base class. At the very least, our subclass should define a `handleMatch` method which accepts a regex [`MatchObject`][mo] and returns an ElementTree [`Element`][el].
+
+[mo]: https://docs.python.org/2/library/re.html#match-objects
+[el]: https://docs.python.org/2/library/xml.etree.elementtree.html#xml.etree.ElementTree.Element
+
+```python
+from markdown.inlinepatterns import Pattern
+class MultiPattern(Pattern):
+	def handleMatch(self, m):
+		if m.group(2) == '**':
+			# Bold
+			tag = 'strong'
+		elif m.group(2) == '//':
+			# Italics
+			tag = 'em'
+		elif m.group(2) == '__':
+			# Underline
+			tag = 'ins'
+		elif m.group(2) == '--':
+			# Strike
+			tag = 'del'
+		# Create the Element
+		el = util.etree.Element(tag)
+        el.text = m.group(3)
+        return el
+```
+
+Now we need to tell Markdown about our new pattern and delete the now unnecessary existing patterns:
+
+```python
+class MultiExtension(Extension):
+    def extendMarkdown(self, md, md_globals):
+        # Delete the old patterns
+        del md.inlinepatterns['strong']
+        del md.inlinepatterns['em']
+        del md.inlinepatterns['strong_em']
+        del md.inlinepatterns['em_strong']
+        del md.inlinepatterns['emphasis2']
+        del md.inlinepatterns['not_strong']
+        # Add our new MultiPattern
+		multi = MultiPattern(MULTI_RE)
+        md.inlinepatterns['multi'] = multi
+```
+
+For completeness, the entire extension should look like this:
+
+```python
+from markdown.extensions import Extension
+from markdown.inlinepatterns import Pattern
+
+MULTI_RE = r'([*/_-]{2})(.*?)/2'
+
+class MultiPattern(Pattern):
+	def handleMatch(self, m):
+		if m.group(2) == '**':
+			# Bold
+			tag = 'strong'
+		elif m.group(2) == '//':
+			# Italics
+			tag = 'em'
+		elif m.group(2) == '__':
+			# Underline
+			tag = 'ins'
+		elif m.group(2) == '--':
+			# Strike
+			tag = 'del'
+		# Create the Element
+		el = util.etree.Element(tag)
+        el.text = m.group(3)
+        return el
+
+class MultiExtension(Extension):
+    def extendMarkdown(self, md, md_globals):
+        # Delete the old patterns
+        del md.inlinepatterns['strong']
+        del md.inlinepatterns['em']
+        del md.inlinepatterns['strong_em']
+        del md.inlinepatterns['em_strong']
+        del md.inlinepatterns['emphasis2']
+        del md.inlinepatterns['not_strong']
+        # Add our new MultiPattern
+		multi = MultiPattern(MULTI_RE)
+        md.inlinepatterns['multi'] = multi
+```
+
+Save that to the file `multiextension.py` and open the Python interpreter:
+
+```python
+>>> import markdown
+>>> from multiextension import MultiExtension
+>>> txt = """
+... Some __underline__
+... Some --strike--
+... Some **bold**
+... Some //italics//
+... """
+... 
+>>> markdown.markdown(txt, extensions=[MultiExtension()])
+"<p>Some <ins>underline</ins>\nSome <del>strike</del>\nSome <strong>bold</strong>\nSome <em>italics</em>"
+```
+
+## Adding Config Options
+
+Now suppose that we want to offer some configuration options to our extension. Perhaps we want to only offer the insert and delete syntax as an option which the user can turn on and off.
+
+We start, let's break our regular expression into two:
+
+```python
+STRONG_EM_RE = r'([*/]{2})(.*?)/2'
+INS_DEL_RE = r'([_-]{2})(.*?)/2'
+```
+
+Then, we need to define our config options on our `Extension` subclass:
+
+```python
+class MultiExtension(Extension):
+	def __init__(self, *args **kwargs):
+		# Define config options and defaults
+		self.config = {
+            'ins_del': [False, 'Enable Insert and Delete syntax.']
+        }
+        # Call the parent class's __init__ method to configure options
+        super(MultiExtension, self).__init__(*args, **kwargs)
+```
+
+Fist, we defined our config options as a dict. The keys are the names of each option. Each value is a two item list (we can't use tuples as they are immutable and config options need to be mutable). The first item in the list is the value of the option, and the second item is a description used for documentation purposes.
+
+Finally, refactor the `extendMarkdown` method to account for the config option:
+
+```python
+	def extendMarkdown(self, md, md_globals):
+        ...
+        # Add STRONG_EM pattern
+		strong_em = MultiPattern(STRONG_EM_RE)
+        md.inlinepatterns['strong_em'] = strong_em
+        # Add INS_DEL pattern if active
+        if self.getConfig('ins_del'):
+	        ins_del = MultiPattern(INS_DEL_RE)
+	        md.inlinepatterns['ins_del'] = ins_del
+```
+
+We simply created one instance of our `MultiPattern` class for strong and emphasis, and if the `'ins_del'` config option is `True`, we create a second instance of the `MultiPattern` class.
+
+For completeness, the entire extension should look like this:
+
+```python
+from markdown.extensions import Extension
+from markdown.inlinepatterns import Pattern
+
+STRONG_EM_RE = r'([*/]{2})(.*?)/2'
+INS_DEL_RE = r'([_-]{2})(.*?)/2'
+
+class MultiPattern(Pattern):
+	def handleMatch(self, m):
+		if m.group(2) == '**':
+			# Bold
+			tag = 'strong'
+		elif m.group(2) == '//':
+			# Italics
+			tag = 'em'
+		elif m.group(2) == '__':
+			# Underline
+			tag = 'ins'
+		elif m.group(2) == '--':
+			# Strike
+			tag = 'del'
+		# Create the Element
+		el = util.etree.Element(tag)
+        el.text = m.group(3)
+        return el
+
+class MultiExtension(Extension):
+	def __init__(self, *args **kwargs):
+		# Define config options and defaults
+		self.config = {
+            'ins_del': [False, 'Enable Insert and Delete syntax.']
+        }
+        # Call the parent class's __init__ method to configure options
+        super(MultiExtension, self).__init__(*args, **kwargs)
+        
+    def extendMarkdown(self, md, md_globals):
+        # Delete the old patterns
+        del md.inlinepatterns['strong']
+        del md.inlinepatterns['em']
+        del md.inlinepatterns['strong_em']
+        del md.inlinepatterns['em_strong']
+        del md.inlinepatterns['emphasis2']
+        del md.inlinepatterns['not_strong']
+        # Add STRONG_EM pattern
+		strong_em = MultiPattern(STRONG_EM_RE)
+        md.inlinepatterns['strong_em'] = strong_em
+        # Add INS_DEL pattern if active
+        if self.getConfig('ins_del'):
+	        ins_del = MultiPattern(INS_DEL_RE)
+	        md.inlinepatterns['ins_del'] = ins_del
+```
+
+After saving your changes, open the Python interpreter:
+
+```python
+>>> import markdown
+>>> from multiextension import MultiExtension
+>>> txt = """
+... Some __underline__
+... Some --strike--
+... Some **bold**
+... Some //italics//
+... """
+... 
+>>> # First try it with ins_del set to True
+>>> markdown.markdown(txt, extensions=[MultiExtension(ins_del=True)])
+"<p>Some <ins>underline</ins>\nSome <del>strike</del>\nSome <strong>bold</strong>\nSome <em>italics</em>"
+>>> # Now try it with ins_del defaulting to False
+>>> markdown.markdown(txt, extensions=[MultiExtension()])
+"<p>Some __underline__\nSome --strike--\nSome <strong>bold</strong>\nSome <em>italics</em>"
+```
+
+## Supporting Extension Names (as strings)
+
+You may have noted that each time we tested our extension, we had to import the extension and pass in an instance of the `Extension` subclass. However, when using the command line or template systems, a user may need to be able to pass in a string instead. To enable this feature, add the following to the bottom of your extension:
+
+```python
+def makeExtension(*args, **kwargs):
+    return MultiExtension(*args, **kwargs)
+```
+
+Note that the module level function simply returns an instance of your `Extension` subclass. When Markdown is provided with a string, it expects that string to use Python's dot notation pointing to the importable path of the module. Then it calls the `makeExtension` function found in that module.
+
+Lets test our extension by opening the python interpreter again:
+
+```python
+>>> import markdown
+>>> txt = """
+... Some __underline__
+... Some --strike--
+... Some **bold**
+... Some //italics//
+... """
+... 
+>>> markdown.markdown(txt, extensions=['multiextension'])
+"<p>Some __underline__\nSome --strike--\nSome <strong>bold</strong>\nSome <em>italics</em>"
+```
+
+And if we need to pass our config options to the extension:
+
+```python
+>>> markdown.markdown(
+... 	txt, 
+... 	extensions=['multiextension'],
+... 	extension_configs = {
+... 		'multiextension': {'ins_del': True}
+... 	}
+...	)
+"<p>Some <ins>underline</ins>\nSome <del>strike</del>\nSome <strong>bold</strong>\nSome <em>italics</em>"
+```
+
+Notice that we did got support for the extension_configs keyword with no extra work. See the documentation for a full explaination of the [extension_configs][ec] keyword.
+
+[ec]: https://pythonhosted.org/Markdown/reference.html#extension_configs
+
+## Conclusion
+
+While this tutorial only demonstrated use of [Inline Patterns], the extension API also includes support for [Preprocessors], [Blockprocessors], [Treeprocessors] and [Postprocessors]. Even though each type of processor serves a different purpose---running at a different stage in the parsing process---the same basic principles apply to each type of processor. In fact, a single extension can alter multiple different types of processors.
+
+
+[Inline Patterns]: https://pythonhosted.org/Markdown/extensions/api.html#inlinepatterns
+[Preprocessors]: https://pythonhosted.org/Markdown/extensions/api.html#preprocessors
+[Blockprocessors]: https://pythonhosted.org/Markdown/extensions/api.html#blockparser
+[Treeprocessors]: https://pythonhosted.org/Markdown/extensions/api.html#treeprocessors
+[Postprocessors]: https://pythonhosted.org/Markdown/extensions/api.html#postprocessors
+
+Reviewing the [API Documentation] and the [source code] of the various built-in extensions should provide you with enough information to build you own great extensions. Of course, if you would like assistance, feel free to ask for help on the [mailing list]. And please, don't forget to list your extensions on the [wiki] so other people can find them.
+
+[source code]: https://github.com/waylan/Python-Markdown
+[mailing list]: http://lists.sourceforge.net/lists/listinfo/python-markdown-discuss
+[wiki]: https://github.com/waylan/Python-Markdown/wiki/Third-Party-Extensions
