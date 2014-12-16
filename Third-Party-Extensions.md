@@ -43,7 +43,7 @@ __If you write an extension, please add it to this list.__
 * [lead-trail](https://github.com/hdra/mdx-lead-trail) Add identifying class name to the first and last element of the document.
 * [newtab](https://github.com/Undeterminant/markdown-newtab) Adds target="_blank" to links
 * [python-markdown-yaml-meta-data](http://github.com/teoric/python-markdown-yaml-meta-data) Use YAML meta data, like pandoc
-* [plantuml-markdown](https://github.com/mikitex70/plantuml-markdown) Adds the possibility to integrate [PlantUML] diagrams(http://plantuml.sourceforge.net)
+* [plantuml-markdown](https://github.com/mikitex70/plantuml-markdown) Adds the possibility to integrate [PlantUML diagrams](http://plantuml.sourceforge.net)
 
 ---
 
