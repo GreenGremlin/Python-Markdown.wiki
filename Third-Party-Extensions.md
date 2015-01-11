@@ -1,4 +1,4 @@
-These extensions have been developed by various people who have made them available to the public. The Python-Markdown team offers no official support of these extensions. Please see the individual developer of each extension for support.
+These extensions have been developed by various people who have made them available to the public. The Python-Markdown team does __not__ endorse or offer any support for these extensions. Please see the individual developer of each extension for support.
 
 __If you write an extension, please add it to this list.__
 
