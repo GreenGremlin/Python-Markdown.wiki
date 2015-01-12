@@ -199,9 +199,6 @@ class MyExtension(Extension):
         del md.inlinepatterns['strong_em']
         del md.inlinepatterns['em_strong']
         del md.inlinepatterns['emphasis2']
-
-def makeExtension(configs=None):
-    return MyExtension(configs=configs)
 ```
  
 ## Creating your own Pattern Class
