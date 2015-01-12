@@ -7,7 +7,6 @@ __If you write an extension, please add it to this list.__
 * [Markdown-LaTeX](https://github.com/justinvh/Markdown-LaTeX) Adds inline LaTeX support without the need for external images.
 * <s>[markdown2latex](https://github.com/senft/Scribber/blob/master/mdx_latex.py)</s> ([PyPI](https://pypi.python.org/pypi/markdown2latex/1.2)) Selects LaTeX instead of HTML as output format.
 * [asciimathml](http://github.com/favalex/python-asciimathml) Converts AsciiMathML in markdown to presentational MathML in the HTML output.
-* [python-markdown-mathjax](https://github.com/mayoff/python-markdown-mathjax) Saves LaTeX code between `$` symbols from being escaped so that MathJax can handle it.
 * [python-markdown-math](https://github.com/mitya57/python-markdown-math) The standalone math extension from PyMarkups library, using MathJax.
 
 ## Additional Tags
