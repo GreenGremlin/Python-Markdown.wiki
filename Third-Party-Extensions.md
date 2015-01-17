@@ -45,7 +45,8 @@ __If you write an extension, please add it to this list.__
 * [newtab](https://github.com/Undeterminant/markdown-newtab) Adds target="_blank" to links
 * [python-markdown-yaml-meta-data](http://github.com/teoric/python-markdown-yaml-meta-data) Use YAML meta data, like pandoc
 * [plantuml-markdown](https://github.com/mikitex70/plantuml-markdown) Adds the possibility to integrate [PlantUML diagrams](http://plantuml.sourceforge.net)
-* [Markdown-Include](https://github.com/cmacmackin/markdown-include) Provides syntax which will include the contents of other files in the document, similarly to the ``\include{}`` command in LaTeX.
+* [Markdown-Include](https://github.com/cmacmackin/markdown-include) 
+([PyPI](https://pypi.python.org/pypi/markdown-include)) Provides syntax which will include the contents of other files in the document, similarly to the ``\include{}`` command in LaTeX.
 
 ---
 
