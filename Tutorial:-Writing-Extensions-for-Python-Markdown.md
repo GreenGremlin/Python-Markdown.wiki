@@ -436,16 +436,30 @@ After saving your changes, open the Python interpreter:
 
 ## Supporting Extension Names (as strings)
 
-You may have noted that each time we tested our extension, we had to import the extension and pass in an instance of the `Extension` subclass. However, when using the command line or template systems, a user may need to be able to pass in a string instead. To enable this feature, add the following to the bottom of your extension:
+You may have noted that each time we tested our extension, we had to import the extension and pass in an instance of the `Extension` subclass. While this is the prefered way to call extensions, at times a user may need to call Markdown from the command line or a templating system, and may only be able to pass in strings. 
+
+This feature is built-in for free. However, your users will need to know and use the import path (Python dot notation) of the Extension class you defined. For example, each of the three classes we defined above would be called like this:
+
+```python
+>>> markdown.markdown(txt, extensions=['myextension:MyExtension'])
+>>> markdown.markdown(txt, extensions=['myextension:MultiExtension'])
+>>> markdown.markdown(txt, extensions=['myextension:ConfigExtension'])
+```
+
+Note that a colon (`:`) must be used between the path and the Class. Whereas a dot (`.`) must be used for the rest of the path. Think of it as replacing the `import` part of the "from" import statement with the colon. For example, if you had an extension class, `FooExtension`, defined in the file `somepackage/extensions/foo.py`, then the import statement would be `from somepackage.extensions.foo import FooExtension` and the string based name would be `'somepackage.extensions.foo:FooExtension'`.
+
+In fact, if you created a new class in each of the steps above rather than refactoring the previous one, all three extensions could live within the same module and still all be called separately. This works great when you have built a number of extensions as part of a larger project (perhaps a CMS, a static blog generator, etc) that will only be used internally.
+
+However, if you intend to distribute your extension as a standalone module for others to incorporate into their projects, you may want to enable support for a shorter name. No doubt, `'myextension'` is easier for your users to type (and you to document) than `'myextension:MyExtension'`. And as all of the built-in extensions that ship with Python-Markdown work this way, users will likely expect the same. To enable this feature, add the following to the bottom of your extension:
 
 ```python
 def makeExtension(*args, **kwargs):
-    return MultiExtension(*args, **kwargs)
+    return ConfigExtension(*args, **kwargs)
 ```
 
-Note that the module level function simply returns an instance of your `Extension` subclass. When Markdown is provided with a string, it expects that string to use Python's dot notation pointing to the importable path of the module. Then it calls the `makeExtension` function found in that module.
+Note that this module level function simply returns an instance of your `Extension` subclass. When Markdown is provided with a string, it expects that string to use Python's dot notation pointing to the importable path of the module. Then if no colon is found in the string, it calls the `makeExtension` function found in that module.
 
-Lets test our extension by opening the python interpreter again:
+Let's test our extension by opening the python interpreter again:
 
 ```python
 >>> import markdown
@@ -456,24 +470,24 @@ Lets test our extension by opening the python interpreter again:
 ... Some //italics//
 ... """
 ... 
->>> markdown.markdown(txt, extensions=['multiextension'])
+>>> markdown.markdown(txt, extensions=['myextension'])
 "<p>Some __underline__\nSome --strike--\nSome <strong>bold</strong>\nSome <em>italics</em>"
 ```
 
-And if we need to pass our config options to the extension:
+As we used the ConfigExtension above, let's pass some config options to the extension:
 
 ```python
 >>> markdown.markdown(
 ... 	txt, 
-... 	extensions=['multiextension'],
+... 	extensions=['myextension'],
 ... 	extension_configs = {
-... 		'multiextension': {'ins_del': True}
+... 		'myextension': {'ins_del': True}
 ... 	}
 ...	)
 "<p>Some <ins>underline</ins>\nSome <del>strike</del>\nSome <strong>bold</strong>\nSome <em>italics</em>"
 ```
 
-Notice that we did get support for the extension_configs keyword with no extra work. See the documentation for a full explanation of the [extension_configs][ec] keyword.
+Notice that we got support for the extension_configs keyword with no extra work. See the documentation for a full explanation of the [extension_configs][ec] keyword.
 
 [ec]: https://pythonhosted.org/Markdown/reference.html#extension_configs
 
