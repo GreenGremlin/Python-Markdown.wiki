@@ -91,7 +91,7 @@ class MyExtension(Extension):
         # Create the del pattern
         del_tag = SimpleTagPattern(DEL_RE, 'del')
         # Insert del pattern into markdown parser
-        md.inlinepatterns.add('del', del_tag, '>not_strong')
+        md.inlinePatterns.add('del', del_tag, '>not_strong')
 ```
 
 If you noticed, we added two lines. The first line creates an instance of a `markdown.inlinepatterns.SimpleTagPattern`. This generic pattern class takes two arguments; the regular expression to match against (in this case `DEL_RE`), and the name of the tag to insert the text of `group(3)` into (`'del'`).
@@ -120,14 +120,14 @@ INS_RE = r'(__)(.*?)__'
 class MyExtension(Extension):
     def extendMarkdown(self, md, md_globals):
         del_tag = SimpleTagPattern(DEL_RE, 'del')
-        md.inlinepatterns.add('del', del_tag, '>not_strong')
+        md.inlinePatterns.add('del', del_tag, '>not_strong')
         ins_tag = SimpleTagPattern(INS_RE, 'ins')
-        md.inlinepatterns.add('ins', ins_tag, '>del')
+        md.inlinePatterns.add('ins', ins_tag, '>del')
 ```
 
 That should be self explanatory. We simply created a new pattern which matches our `'ins'` syntax and added it after the `'del'` pattern. 
 
-We could be done with the `'ins'` syntax, except that we now have two possible results defined for text surrounded by double underscores. Recall that Markdown's existing bold syntax (`__bold__`) is still defined in the parser. However, as our new insert syntax was inserted in the `inlinepatterns` before the bold pattern, the insert pattern runs first and consumes the double underscore markup before the bold pattern ever has a chance to find it. Even so, the existing bold pattern is still being run against the text and slowing down the parser unnecessarily. Therefore, it is always good practice to remove any parts that are no longer needed.
+We could be done with the `'ins'` syntax, except that we now have two possible results defined for text surrounded by double underscores. Recall that Markdown's existing bold syntax (`__bold__`) is still defined in the parser. However, as our new insert syntax was inserted in the `inlinePatterns` before the bold pattern, the insert pattern runs first and consumes the double underscore markup before the bold pattern ever has a chance to find it. Even so, the existing bold pattern is still being run against the text and slowing down the parser unnecessarily. Therefore, it is always good practice to remove any parts that are no longer needed.
 
 However, as we will be defining our own new bold syntax, we can actually override or replace the old pattern with our new one. The same applies to our emphasis pattern.
 
@@ -149,7 +149,7 @@ class MyExtension(Extension):
         # Create new strong pattern
         strong_tag = SimpleTagPattern(STRONG_RE, 'strong')
         # Override existing strong pattern
-        md.inlinepatterns['strong'] = strong_tag
+        md.inlinePatterns['strong'] = strong_tag
 ```
 
 Notice that rather than "add"ing a new pattern before or after an existing pattern, we simple reassigned the value of a pattern named `'strong'`. This is because the old pattern named '`strong'` already existed and we don't need to change its location in the parser. So we simply assign a new pattern instance to it.
@@ -161,7 +161,7 @@ class MyExtension(Extension):
     def extendMarkdown(self, md, md_globals):
         ...
         emph_tag = SimpleTagPattern(EMPH_RE, 'emphasis')
-        md.inlinepatterns['emphasis'] = emph_tag
+        md.inlinePatterns['emphasis'] = emph_tag
 ```
 
 Now we have three old patterns left, `'emphasis2'`, `'strong_em'` and `'em_strong'`. The `'Emphasis2'` pattern was just a special case so that `under_scored_words` were not mistaken for emphasis, but as our new syntax requires double underscores, it's not needed any more. Therefore, we can delete it. The same applies for `'strong_em'` and `'em_strong'`. With the Markdown syntax, due to both strong and emphasis using the same characters, special cases were needed to match the two nested together (i.e.: `***like this***` or `***like*this**`). Again this isn't needed for our new syntax. We can delete the three in the same way we would delete dict items:
@@ -170,9 +170,9 @@ Now we have three old patterns left, `'emphasis2'`, `'strong_em'` and `'em_stron
 class MyExtension(markdown.Extension):
     def extendMarkdown(self, md, md_globals):
         ...
-        del md.inlinepatterns['strong_em']
-        del md.inlinepatterns['em_strong']
-        del md.inlinepatterns['emphasis2']
+        del md.inlinePatterns['strong_em']
+        del md.inlinePatterns['em_strong']
+        del md.inlinePatterns['emphasis2']
 ```
 
 That implements all of our new syntax. For completeness, the entire extension should look like this:
@@ -189,15 +189,15 @@ EMPH_RE = r'(\/\/)(.*?)\/\/'
 class MyExtension(Extension):
     def extendMarkdown(self, md, md_globals):
         del_tag = SimpleTagPattern(DEL_RE, 'del')
-        md.inlinepatterns.add('del', del_tag, '>not_strong')
+        md.inlinePatterns.add('del', del_tag, '>not_strong')
         ins_tag = SimpleTagPattern(INS_RE, 'ins')
-        md.inlinepatterns.add('ins', ins_tag, '>del')
+        md.inlinePatterns.add('ins', ins_tag, '>del')
         strong_tag = SimpleTagPattern(STRONG_RE, 'strong')
-        md.inlinepatterns['strong'] = strong_tag
+        md.inlinePatterns['strong'] = strong_tag
         emph_tag = SimpleTagPattern(EMPH_RE, 'emphasis')
-        md.inlinepatterns['emphasis'] = emph_tag
-        del md.inlinepatterns['strong_em']
-        del md.inlinepatterns['em_strong']
+        md.inlinePatterns['emphasis'] = emph_tag
+        del md.inlinePatterns['strong_em']
+        del md.inlinePatterns['em_strong']
         del md.inlinepatterns['emphasis2']
 ```
  
@@ -244,15 +244,15 @@ Now we need to tell Markdown about our new pattern and delete the now unnecessar
 class MultiExtension(Extension):
     def extendMarkdown(self, md, md_globals):
         # Delete the old patterns
-        del md.inlinepatterns['strong']
-        del md.inlinepatterns['em']
-        del md.inlinepatterns['strong_em']
-        del md.inlinepatterns['em_strong']
-        del md.inlinepatterns['emphasis2']
-        del md.inlinepatterns['not_strong']
+        del md.inlinePatterns['strong']
+        del md.inlinePatterns['em']
+        del md.inlinePatterns['strong_em']
+        del md.inlinePatterns['em_strong']
+        del md.inlinePatterns['emphasis2']
+        del md.inlinePatterns['not_strong']
         # Add our new MultiPattern
 		multi = MultiPattern(MULTI_RE)
-        md.inlinepatterns['multi'] = multi
+        md.inlinePatterns['multi'] = multi
 ```
 
 For completeness, the entire extension should look like this:
@@ -285,15 +285,15 @@ class MultiPattern(Pattern):
 class MultiExtension(Extension):
     def extendMarkdown(self, md, md_globals):
         # Delete the old patterns
-        del md.inlinepatterns['strong']
-        del md.inlinepatterns['em']
-        del md.inlinepatterns['strong_em']
-        del md.inlinepatterns['em_strong']
-        del md.inlinepatterns['emphasis2']
-        del md.inlinepatterns['not_strong']
+        del md.inlinePatterns['strong']
+        del md.inlinePatterns['em']
+        del md.inlinePatterns['strong_em']
+        del md.inlinePatterns['em_strong']
+        del md.inlinePatterns['emphasis2']
+        del md.inlinePatterns['not_strong']
         # Add our new MultiPattern
 		multi = MultiPattern(MULTI_RE)
-        md.inlinepatterns['multi'] = multi
+        md.inlinePatterns['multi'] = multi
 ```
 
 Save that to the file `multiextension.py` and open the Python interpreter:
@@ -345,11 +345,11 @@ Finally, refactor the `extendMarkdown` method to account for the config option:
         ...
         # Add STRONG_EM pattern
 		strong_em = MultiPattern(STRONG_EM_RE)
-        md.inlinepatterns['strong_em'] = strong_em
+        md.inlinePatterns['strong_em'] = strong_em
         # Add INS_DEL pattern if active
         if self.getConfig('ins_del'):
 	        ins_del = MultiPattern(INS_DEL_RE)
-	        md.inlinepatterns['ins_del'] = ins_del
+	        md.inlinePatterns['ins_del'] = ins_del
 ```
 
 We simply created one instance of our `MultiPattern` class for strong and emphasis, and if the `'ins_del'` config option is `True`, we create a second instance of the `MultiPattern` class.
@@ -393,19 +393,19 @@ class MultiExtension(Extension):
         
     def extendMarkdown(self, md, md_globals):
         # Delete the old patterns
-        del md.inlinepatterns['strong']
-        del md.inlinepatterns['em']
-        del md.inlinepatterns['strong_em']
-        del md.inlinepatterns['em_strong']
-        del md.inlinepatterns['emphasis2']
-        del md.inlinepatterns['not_strong']
+        del md.inlinePatterns['strong']
+        del md.inlinePatterns['em']
+        del md.inlinePatterns['strong_em']
+        del md.inlinePatterns['em_strong']
+        del md.inlinePatterns['emphasis2']
+        del md.inlinePatterns['not_strong']
         # Add STRONG_EM pattern
 		strong_em = MultiPattern(STRONG_EM_RE)
-        md.inlinepatterns['strong_em'] = strong_em
+        md.inlinePatterns['strong_em'] = strong_em
         # Add INS_DEL pattern if active
         if self.getConfig('ins_del'):
 	        ins_del = MultiPattern(INS_DEL_RE)
-	        md.inlinepatterns['ins_del'] = ins_del
+	        md.inlinePatterns['ins_del'] = ins_del
 ```
 
 After saving your changes, open the Python interpreter:
