@@ -320,7 +320,7 @@ class MultiExtension(Extension):
         del md.inlinePatterns['emphasis2']
         del md.inlinePatterns['not_strong']
         # Add our new MultiPattern
-	multi = MultiPattern(MULTI_RE)
+        multi = MultiPattern(MULTI_RE)
         md.inlinePatterns['multi'] = multi
 ```
 
@@ -344,96 +344,74 @@ After adding that code to the `myextension.py` file, open the Python interpreter
 
 Now suppose that we want to offer some configuration options to our extension. Perhaps we want to only offer the insert and delete syntax as an option which the user can turn on and off.
 
-We start, let's break our regular expression into two:
+To start, let's break our regular expression into two:
 
 ```python
-STRONG_EM_RE = r'([*/]{2})(.*?)/2'
-INS_DEL_RE = r'([_-]{2})(.*?)/2'
+STRONG_EM_RE = r'([*/]{2})(.*?)\2'
+INS_DEL_RE = r'([_-]{2})(.*?)\2'
 ```
 
-Then, we need to define our config options on our `Extension` subclass:
+Then, we need to define our config options on our new `Extension` subclass:
 
 ```python
-class MultiExtension(Extension):
-	def __init__(self, *args **kwargs):
-		# Define config options and defaults
-		self.config = {
+class ConfigExtension(Extension):
+    def __init__(self, *args, **kwargs):
+        # Define config options and defaults
+        self.config = {
             'ins_del': [False, 'Enable Insert and Delete syntax.']
         }
         # Call the parent class's __init__ method to configure options
-        super(MultiExtension, self).__init__(*args, **kwargs)
+        super(ConfigExtension, self).__init__(*args, **kwargs)
 ```
 
-Fist, we defined our config options as a dict. The keys are the names of each option. Each value is a two item list (we can't use tuples as they are immutable and config options need to be mutable). The first item in the list is the value of the option, and the second item is a description used for documentation purposes.
+First, we defined our config options as a dict. The keys are the names of each option. Each value is a two item list (we can't use tuples as they are immutable and config options need to be mutable). The first item in the list is the value of the option, and the second item is a description used for documentation purposes.
 
 Finally, refactor the `extendMarkdown` method to account for the config option:
 
 ```python
-	def extendMarkdown(self, md, md_globals):
+    def extendMarkdown(self, md, md_globals):
         ...
         # Add STRONG_EM pattern
-		strong_em = MultiPattern(STRONG_EM_RE)
+        strong_em = MultiPattern(STRONG_EM_RE)
         md.inlinePatterns['strong_em'] = strong_em
         # Add INS_DEL pattern if active
         if self.getConfig('ins_del'):
-	        ins_del = MultiPattern(INS_DEL_RE)
-	        md.inlinePatterns['ins_del'] = ins_del
+            ins_del = MultiPattern(INS_DEL_RE)
+            md.inlinePatterns['ins_del'] = ins_del
 ```
 
 We simply created one instance of our `MultiPattern` class for strong and emphasis, and if the `'ins_del'` config option is `True`, we create a second instance of the `MultiPattern` class.
 
-For completeness, the entire extension should look like this:
+For completeness, all of the newly added code should look like this:
 
 ```python
-from markdown.extensions import Extension
-from markdown.inlinepatterns import Pattern
+STRONG_EM_RE = r'([*/]{2})(.*?)\2'
+INS_DEL_RE = r'([_-]{2})(.*?)\2'
 
-STRONG_EM_RE = r'([*/]{2})(.*?)/2'
-INS_DEL_RE = r'([_-]{2})(.*?)/2'
-
-class MultiPattern(Pattern):
-	def handleMatch(self, m):
-		if m.group(2) == '**':
-			# Bold
-			tag = 'strong'
-		elif m.group(2) == '//':
-			# Italics
-			tag = 'em'
-		elif m.group(2) == '__':
-			# Underline
-			tag = 'ins'
-		elif m.group(2) == '--':
-			# Strike
-			tag = 'del'
-		# Create the Element
-		el = util.etree.Element(tag)
-        el.text = m.group(3)
-        return el
-
-class MultiExtension(Extension):
-	def __init__(self, *args **kwargs):
-		# Define config options and defaults
-		self.config = {
+class ConfigExtension(Extension):
+    def __init__(self, *args, **kwargs):
+        # Define config options and defaults
+        self.config = {
             'ins_del': [False, 'Enable Insert and Delete syntax.']
         }
         # Call the parent class's __init__ method to configure options
-        super(MultiExtension, self).__init__(*args, **kwargs)
+        super(ConfigExtension, self).__init__(*args, **kwargs)
         
     def extendMarkdown(self, md, md_globals):
         # Delete the old patterns
         del md.inlinePatterns['strong']
-        del md.inlinePatterns['em']
+        del md.inlinePatterns['emphasis']
         del md.inlinePatterns['strong_em']
         del md.inlinePatterns['em_strong']
         del md.inlinePatterns['emphasis2']
         del md.inlinePatterns['not_strong']
         # Add STRONG_EM pattern
-		strong_em = MultiPattern(STRONG_EM_RE)
+        strong_em = MultiPattern(STRONG_EM_RE)
         md.inlinePatterns['strong_em'] = strong_em
         # Add INS_DEL pattern if active
         if self.getConfig('ins_del'):
-	        ins_del = MultiPattern(INS_DEL_RE)
-	        md.inlinePatterns['ins_del'] = ins_del
+            ins_del = MultiPattern(INS_DEL_RE)
+            md.inlinePatterns['ins_del'] = ins_del
 ```
 
 After saving your changes, open the Python interpreter:
