@@ -208,9 +208,25 @@ class MyExtension(Extension):
         md.inlinePatterns['emphasis'] = emph_tag
         del md.inlinePatterns['strong_em']
         del md.inlinePatterns['em_strong']
-        del md.inlinepatterns['emphasis2']
+        del md.inlinePatterns['emphasis2']
 ```
  
+And to make sure it is working properly, run the following from the Python interpreter:
+
+```python
+>>> import markdown
+>>> from myextension import MyExtension
+>>> txt = """
+... Some __underline__
+... Some --strike--
+... Some **bold**
+... Some //italics//
+... """
+... 
+>>> markdown.markdown(txt, extensions=[MyExtension()])
+"<p>Some <ins>underline</ins>\nSome <del>strike</del>\nSome <strong>bold</strong>\nSome <em>italics</em>"
+```
+
 ## Creating your own Pattern Class
 
 However, you may notice that there is a lot of repetition in that code. In fact, all four of our new regular expressions could easily be condensed into one regular expression. And having only one pattern to run would be more performant that four.
