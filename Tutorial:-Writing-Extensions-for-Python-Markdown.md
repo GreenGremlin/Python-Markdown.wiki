@@ -38,11 +38,13 @@ class MyExtension(Extension):
 After saving that file, create a second Python file and name it `setup.py` and add the following code to it:
 
 ```python
-from distutils.core import setup
-setup(name='myextension',
-      version='1.0',
-      py_modules=['myextension'],
-      )
+from setuptools import setup
+setup(
+    name='myextension',
+    version='1.0',
+    py_modules=['myextension'],
+    install_requires = ['markdown>=2.6'],
+)
 ``` 
 
 Finally, from the commandline run the following command to tell Python about your new extension:
@@ -53,6 +55,12 @@ python setup.py develop
 
 Note that the `develop` subcommand was run rather than the `install` subcommand. As the plugin isn't finished yet, this special development mode sets up the path to run the plugin from the source file rather than Python's `site-packages` directory. That way, any changes made to the file will immediately take effect with no need to re-install the extension.
 
+Also note that the setup script expects that [setuptools][st] is installed. While setuptools is not necessary (just do `from distutils.core import setup` instead), we only get the `develop` subcommand if we use setuptools. Any system which has [pip][] and/or [virtualenv][venv] installed (both recommended) will also have setuptools installed.
+
+[st]: https://pypi.python.org/pypi/setuptools
+[pip]: http://www.pip-installer.org/
+[venv]: http://virtualenv.readthedocs.org/en/latest/
+
 To ensure that everything is working correctly, try passing the extension to Markdown. Open a python interpreter and try the following:
 
 ```python
@@ -62,7 +70,7 @@ To ensure that everything is working correctly, try passing the extension to Mar
 '<p>foo bar</p>'
 ```
 
-Obviously, the extensions doesn't do anything useful, but now that we have it in place, we can actually start implementing our new syntax.
+Obviously, the extensions doesn't do anything useful, but now that we have it in place with no errors, we can actually start implementing our new syntax.
 
 ## Using Generic Patterns
 
@@ -467,7 +475,7 @@ And if we need to pass our config options to the extension:
 "<p>Some <ins>underline</ins>\nSome <del>strike</del>\nSome <strong>bold</strong>\nSome <em>italics</em>"
 ```
 
-Notice that we did get support for the extension_configs keyword with no extra work. See the documentation for a full explaination of the [extension_configs][ec] keyword.
+Notice that we did get support for the extension_configs keyword with no extra work. See the documentation for a full explanation of the [extension_configs][ec] keyword.
 
 [ec]: https://pythonhosted.org/Markdown/reference.html#extension_configs
 
@@ -477,14 +485,15 @@ As a `setup.py` script has already been created, the most important part of prep
 
 [pydoc]: https://docs.python.org/2/distutils/setupscript.html#setup-script
 
-At this point, you could commit your code to a version control system (such as Git, Mercurial, Subversion or Bazaar) and upload it to a host which supports your system of choice. Then your users can easily use a [pip command][pip] to download and install your extension. 
+At this point, you could commit your code to a version control system (such as Git, Mercurial, Subversion or Bazaar) and upload it to a host which supports your system of choice. Then your users can easily use a [pip command][pipvcs] to download and install your extension. 
 
-[pip]: http://pip.readthedocs.org/en/latest/reference/pip_install.html#vcs-support
+[pipvcs]: http://pip.readthedocs.org/en/latest/reference/pip_install.html#vcs-support
 
-Or, for an even simpler command, you could upload your project to the [Python Package Index][PyPI]. Alternatively, you could use some of the subcommands (such as `sdist`) available on the setup.py script to create a file (such as a zip or tar file) to provide for your users to download. While the specifics are beyond the scope of this tutorial, the Python documentation on [Distributing Python Modules][distutils] offers an explanation of the options available.
+Or, for an even simpler command, you could upload your project to the [Python Package Index][PyPI]. Alternatively, you could use some of the subcommands (such as `sdist`) available on the setup.py script to create a file (such as a zip or tar file) to provide for your users to download. While the specifics are beyond the scope of this tutorial, the Python documentation on [Distributing Python Modules][distutils]  and the Setuptools Documentation on [Building and Distributing Packages][stbd] both offer explanations of the options available.
 
 [PyPI]: https://pypi.python.org/pypi
 [distutils]: https://docs.python.org/2/distutils/index.html
+[stbd]: https://pythonhosted.org/setuptools/setuptools.html
 
 ## Conclusion
 
