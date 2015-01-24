@@ -231,10 +231,10 @@ And to make sure it is working properly, run the following from the Python inter
 
 However, you may notice that there is a lot of repetition in that code. In fact, all four of our new regular expressions could easily be condensed into one regular expression. And having only one pattern to run would be more performant that four.
 
-Let's refactor our four regular expressions into one:
+Let's refactor our four regular expressions into one new expression:
 
 ```python
-MULTI_RE = r'([*/_-]{2})(.*?)/2'
+MULTI_RE = r'([*/_-]{2})(.*?)\2'
 ```
 
 As no generic pattern class exists that will be able to use that regular expression, we will need to define our own. All pattern classes should inherit from the `markdown.inlinpatterns.Pattern` base class. At the very least, our subclass should define a `handleMatch` method which accepts a regex [`MatchObject`][mo] and returns an ElementTree [`Element`][el].
@@ -244,22 +244,24 @@ As no generic pattern class exists that will be able to use that regular express
 
 ```python
 from markdown.inlinepatterns import Pattern
+from markdown util import etree
+
 class MultiPattern(Pattern):
-	def handleMatch(self, m):
-		if m.group(2) == '**':
-			# Bold
-			tag = 'strong'
-		elif m.group(2) == '//':
-			# Italics
-			tag = 'em'
-		elif m.group(2) == '__':
-			# Underline
-			tag = 'ins'
-		elif m.group(2) == '--':
-			# Strike
-			tag = 'del'
-		# Create the Element
-		el = util.etree.Element(tag)
+    def handleMatch(self, m):
+        if m.group(2) == '**':
+            # Bold
+            tag = 'strong'
+        elif m.group(2) == '//':
+            # Italics
+            tag = 'em'
+        elif m.group(2) == '__':
+            # Underline
+            tag = 'ins'
+        elif m.group(2) == '--':
+            # Strike
+            tag = 'del'
+        # Create the Element
+        el = etree.Element(tag)
         el.text = m.group(3)
         return el
 ```
@@ -281,30 +283,30 @@ class MultiExtension(Extension):
         md.inlinePatterns['multi'] = multi
 ```
 
-For completeness, the entire extension should look like this:
+For completeness, the newly added code should look like this:
 
 ```python
-from markdown.extensions import Extension
 from markdown.inlinepatterns import Pattern
+from markdown.util import etree
 
-MULTI_RE = r'([*/_-]{2})(.*?)/2'
+MULTI_RE = r'([*/_-]{2})(.*?)\2'
 
 class MultiPattern(Pattern):
-	def handleMatch(self, m):
-		if m.group(2) == '**':
-			# Bold
-			tag = 'strong'
-		elif m.group(2) == '//':
-			# Italics
-			tag = 'em'
-		elif m.group(2) == '__':
-			# Underline
-			tag = 'ins'
-		elif m.group(2) == '--':
-			# Strike
-			tag = 'del'
-		# Create the Element
-		el = util.etree.Element(tag)
+    def handleMatch(self, m):
+        if m.group(2) == '**':
+            # Bold
+            tag = 'strong'
+        elif m.group(2) == '//':
+            # Italics
+            tag = 'em'
+        elif m.group(2) == '__':
+            # Underline
+            tag = 'ins'
+        elif m.group(2) == '--':
+            # Strike
+            tag = 'del'
+        # Create the Element
+        el = etree.Element(tag)
         el.text = m.group(3)
         return el
 
@@ -312,21 +314,21 @@ class MultiExtension(Extension):
     def extendMarkdown(self, md, md_globals):
         # Delete the old patterns
         del md.inlinePatterns['strong']
-        del md.inlinePatterns['em']
+        del md.inlinePatterns['emphasis']
         del md.inlinePatterns['strong_em']
         del md.inlinePatterns['em_strong']
         del md.inlinePatterns['emphasis2']
         del md.inlinePatterns['not_strong']
         # Add our new MultiPattern
-		multi = MultiPattern(MULTI_RE)
+	multi = MultiPattern(MULTI_RE)
         md.inlinePatterns['multi'] = multi
 ```
 
-Save that to the file `multiextension.py` and open the Python interpreter:
+After adding that code to the `myextension.py` file, open the Python interpreter:
 
 ```python
 >>> import markdown
->>> from multiextension import MultiExtension
+>>> from myextension import MultiExtension
 >>> txt = """
 ... Some __underline__
 ... Some --strike--
