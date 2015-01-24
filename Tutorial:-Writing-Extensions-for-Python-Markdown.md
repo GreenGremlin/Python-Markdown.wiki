@@ -24,7 +24,9 @@ mkdir myextension
 cd myextension
 ```
 
-Then create a Python file (`myextension.py`) and add the following boilerplate code to it:
+Be sure to save all files within the "myextension" directory you just created. Note that we are naming the extension "myextension". You may use a different name, but be sure to use whatever name you chose consistently throughout. 
+
+Create the first Python file, name it `myextension.py`, and add the following boilerplate code to it:
 
 ```python
 from markdown.extensions import Extension
@@ -35,7 +37,7 @@ class MyExtension(Extension):
        pass
 ```
 
-After saving that file, create a second Python file and name it `setup.py` and add the following code to it:
+After saving that file, create a second Python file, name it `setup.py`, and add the following code to it:
 
 ```python
 from setuptools import setup
@@ -43,7 +45,7 @@ setup(
     name='myextension',
     version='1.0',
     py_modules=['myextension'],
-    install_requires = ['markdown>=2.6'],
+    install_requires = ['markdown>=2.5'],
 )
 ``` 
 
@@ -70,7 +72,7 @@ To ensure that everything is working correctly, try passing the extension to Mar
 '<p>foo bar</p>'
 ```
 
-Obviously, the extensions doesn't do anything useful, but now that we have it in place with no errors, we can actually start implementing our new syntax.
+Obviously, the extension doesn't do anything useful, but now that we have it in place with no errors, we can actually start implementing our new syntax.
 
 ## Using Generic Patterns
 
