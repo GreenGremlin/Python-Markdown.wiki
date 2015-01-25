@@ -17,6 +17,10 @@ First, we need to establish the syntax we will be implementing. Rather than re-i
 
 The first step is to create the boilerplate code that will be required by any Python-Markdown Extension.
 
+__Warning__: This tutorial is very generic and makes no assumptions about your development environment. Some of the commands below may generate errors on some (but not all) systems unless they are run by a user who has the correct permissions. To avoid these types of issues, it is suggested that [virutalenv][] be used for development in an environment isolated from your primary system; although doing so is certainly not required. As setting up an appropriate development environment applies to any Python development (developing Markdown extensions adds no additional requirements), it is beyond the scope of this tutorial. A basic understanding of Python development is expected.
+
+[virtualenv]: http://virtualenv.readthedocs.org/en/latest/
+
 First create a new directory to save your extension files to. From the commandline do the following:
 
 ```sh
