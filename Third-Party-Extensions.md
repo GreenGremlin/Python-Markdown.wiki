@@ -35,11 +35,12 @@ __If you write an extension, please add it to this list.__
 
 ## Generic / Structure
 * [custom-span-class](https://github.com/exaroth/mdx_custom_span_class) - easily wrap text with `<span>` containing custom class.  
-* [smartypants](https://bitbucket.org/jeunice/mdx_smartypants)
+* [smartypants](https://bitbucket.org/jeunice/mdx_smartypants) Typographic Characters etc.
+* [markdown-typografix](http://code.google.com/p/markdown-typografix/)  Typographic Characters etc.
+* [figureAltCaption](https://github.com/jdittrich/figureAltCaption) – Generates a Figure Caption for each Image which stands alone in a paragraph based on it’s alt-Text – like [pandoc’s handling of images/figures](http://pandoc.org/README.html#extension-implicit_figures)
 * [markdown-downheader](http://code.google.com/p/markdown-downheader/)
 * [outline](https://github.com/aleray/mdx_outline) ([PyPI](http://pypi.python.org/pypi/mdx_outline)) Wrap Document in `<section>` tags based on a hierarchy of header tags.
 * [xhtml_wrap](https://bitbucket.org/paulprovost/xhtml_wrap)
-* [markdown-typografix](http://code.google.com/p/markdown-typografix/)
 * [RSS](https://gist.github.com/waylan/4773365) (previous shipped with Python-Markdown before version 3.0)
 * [lead-trail](https://github.com/hdra/mdx-lead-trail) Add identifying class name to the first and last element of the document.
 * [newtab](https://github.com/Undeterminant/markdown-newtab) Adds target="_blank" to links
