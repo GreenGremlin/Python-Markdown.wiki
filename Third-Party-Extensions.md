@@ -22,6 +22,7 @@ __If you write an extension, please add it to this list.__
 * [Grid Tables](https://github.com/smartboyathome/Markdown-GridTables/) Adds grid table support (as seen in reStructuredText) to Markdown.
 * [mkdcomments](https://github.com/ryneeverett/python-markdown-comments) Removes triple-dashed html comments (`<!---comment-->`) in preprocessing.
 * [checklist](https://github.com/FND/markdown-checklist) Adds GitHub-style task lists with checkboxes
+* [Markdown-Bugzilla-Extension](https://github.com/atodorov/Markdown-Bugzilla-Extension) Adds shortcut links to bugs in Bugzilla using `[bz#123]` or `[rhbz#456]`
 * [MarkdownBlankLine](https://github.com/ribalba/markdown.blankline) ([PyPI](https://pypi.python.org/pypi/MarkdownBlankLine/)) A markdown extension that enables you to add blank lines
 * [MarkdownHighlight](https://github.com/ribalba/markdown.highlight) ([PyPI](https://pypi.python.org/pypi/MarkdownHighlight/)) Use "???something???" to create `<mark>something</mark>`
 * [markdown-tweetable](https://github.com/max-arnold/markdown-tweetable) ([PyPI](https://pypi.python.org/pypi/markdown-tweetable/)) Embed tweetable quotes into your blog posts
