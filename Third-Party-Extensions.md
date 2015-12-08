@@ -55,3 +55,30 @@ __If you write an extension, please add it to this list.__
 ---
 
 * [sections](https://github.com/jessedhillon/mdx_sections) Embeds document in a hierarchy of `div` tags derived from the levels of headings. (Superseeded by `outline`)
+
+## Bundles
+* [PyMdown Extensions](https://github.com/facelessuser/pymdown-extensions) ([PyPI](https://pypi.python.org/pypi/pymdown-extensions)): A collection of Python Markdown extensions.  Mix and match what you like.
+
+    | Extension                                                | Description |
+    | -------------------------------------------------------- | ----------- |
+    | [arithmatex](http://facelessuser.github.io/pymdown-extensions/extensions/arithmatex/)       | Formats inline and block Tex for use with MathJax. |
+    | [b64](http://facelessuser.github.io/pymdown-extensions/extensions/b64/)                     | Embed local images by encoding them with base64. |
+    | [betterem](http://facelessuser.github.io/pymdown-extensions/extensions/betterem/)           | A slightly different approach to emphasis. |
+    | [caret](http://facelessuser.github.io/pymdown-extensions/extensions/caret/)                 | Add support for `insert` and `superscript` tags. Syntax is built around `^`. |
+    | [critic](http://facelessuser.github.io/pymdown-extensions/extensions/critic/)               | Accept, reject, or view (very limited) CriticMarkup syntax. |
+    | [extra](http://facelessuser.github.io/pymdown-extensions/extensions/extra/)                 | Alternative extra module that replaces `fenced_code` with `superfences` and `smart_strong` with `betterem`. |
+    | [extrarawhtml](http://facelessuser.github.io/pymdown-extensions/extensions/extrarawhtml/)   | A wrapper that splits out raw HTML parser from Python Markdown's extra module.  Great if you don't want to enable all of extra. |
+    | [github](http://facelessuser.github.io/pymdown-extensions/extensions/github/)               | A convenience extension that loads up a specific set of extensions to give a GFM feel. |
+    | [githubemoji](http://facelessuser.github.io/pymdown-extensions/extensions/githubemoji/)     | Insert Github emojis using GFM style syntax. |
+    | [headeranchor](http://facelessuser.github.io/pymdown-extensions/extensions/headeranchor/)   | Github style header anchors. |
+    | [magiclink](http://facelessuser.github.io/pymdown-extensions/extensions/magiclink/)         | Auto-link email and http addresses. |
+    | [mark](http://facelessuser.github.io/pymdown-extensions/extensions/mark/)                   | Insert `mark` tags.  Syntax uses `=`. |
+    | [pathconverter](http://facelessuser.github.io/pymdown-extensions/extensions/pathconverter/) | Provides absolute or relative path conversions for links. |
+    | [plainhtml](http://facelessuser.github.io/pymdown-extensions/extensions/plainhtml/)         | Strip out id, style, class attributes and/or comments to get a stripped down HTML output. |
+    | [progressbar](http://facelessuser.github.io/pymdown-extensions/extensions/progressbar/)     | Adds syntax for adding progress bars. |
+    | [pymdown](http://facelessuser.github.io/pymdown-extensions/extensions/pymdown/)             | A convenience extension that loads up most of the PyMdown extensions. |
+    | [smartsymbols](http://facelessuser.github.io/pymdown-extensions/extensions/smartsymbols/)   | Adds a number of shorthand notation for selected symbols. |
+    | [superfences](http://facelessuser.github.io/pymdown-extensions/extensions/superfences/)     | Nested fences and flow charts and sequence diagrams (additional JS libraries required for charts and diagrams). |
+    | [tasklist](http://facelessuser.github.io/pymdown-extensions/extensions/tasklist/)           | Github style tasklists. |
+    | [tilde](http://facelessuser.github.io/pymdown-extensions/extensions/tilde/)                 | Insert `del` and `subscript` tags.  Syntax is built around `~`.  |
+    | [inlinehilite](http://facelessuser.github.io/pymdown-extensions/extensions/inlinehilite/)   | Like CodeHilite, but for inline code blocks. |
