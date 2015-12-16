@@ -42,6 +42,7 @@ __If you write an extension, please add it to this list.__
 * [mdx_titlecase](https://github.com/kdeldycke/mdx_titlecase) Apply proper casing to all titles.
 * [figureAltCaption](https://github.com/jdittrich/figureAltCaption) – Generates a Figure Caption for each Image which stands alone in a paragraph based on it’s alt-Text – like [pandoc’s handling of images/figures](http://pandoc.org/README.html#extension-implicit_figures)
 * [markdown-downheader](http://code.google.com/p/markdown-downheader/)
+* [mdx_downheader](https://github.com/cprieto/mdx_downheader)[(PyPI)](https://pypi.python.org/pypi/markdown-downheader)
 * [outline](https://github.com/aleray/mdx_outline) ([PyPI](http://pypi.python.org/pypi/mdx_outline)) Wrap Document in `<section>` tags based on a hierarchy of header tags.
 * [xhtml_wrap](https://bitbucket.org/paulprovost/xhtml_wrap)
 * [RSS](https://gist.github.com/waylan/4773365) (previous shipped with Python-Markdown before version 3.0)
