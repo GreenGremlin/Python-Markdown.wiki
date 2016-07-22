@@ -53,7 +53,8 @@ __If you write an extension, please add it to this list.__
 * [plantuml-markdown](https://github.com/mikitex70/plantuml-markdown) Adds the possibility to integrate [PlantUML diagrams](http://plantuml.sourceforge.net)
 * [Markdown-Include](https://github.com/cmacmackin/markdown-include) 
 ([PyPI](https://pypi.python.org/pypi/markdown-include)) Provides syntax which will include the contents of other files in the document, similarly to the ``\include{}`` command in LaTeX.
-
+* [MD-Envrion](https://github.com/cmacmackin/md-environ) 
+([PyPI](https://pypi.python.org/pypi/md-environ)) Provides syntax which allows environment variables to be inserted into the text.
 ---
 
 * [sections](https://github.com/jessedhillon/mdx_sections) Embeds document in a hierarchy of `div` tags derived from the levels of headings. (Superseded by `outline`.)
